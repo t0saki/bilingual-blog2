@@ -1,0 +1,31 @@
+---
+// Root index - client-side redirect based on language preference
+---
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Redirecting...</title>
+  <script is:inline>
+    (function() {
+      // Priority: localStorage > navigator.language > fallback to 'en'
+      const storedLang = localStorage.getItem('preferredLang');
+      
+      if (storedLang === 'zh' || storedLang === 'en') {
+        window.location.replace('/' + storedLang + '/');
+        return;
+      }
+      
+      // Check browser language
+      const browserLang = navigator.language || navigator.userLanguage || '';
+      const lang = browserLang.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+      
+      window.location.replace('/' + lang + '/');
+    })();
+  </script>
+</head>
+<body>
+  <p>Redirecting...</p>
+</body>
+</html>
